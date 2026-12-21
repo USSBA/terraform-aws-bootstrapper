@@ -12,7 +12,8 @@ variable "account_ids" {
 }
 variable "lock_table_names" {
   type        = list(string)
-  description = "Required; The name of the DynamoDb table(s) used to track state locks."
+  description = "Optional; The name of the DynamoDb table(s) used to track state locks, if using the this state locking method."
+  default     = []
 }
 variable "principals" {
   type        = list(string)
