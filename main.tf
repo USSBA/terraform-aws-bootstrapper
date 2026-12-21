@@ -121,7 +121,7 @@ data "aws_iam_policy_document" "bucket_policy" {
 }
 
 ## DynamoDB
-## Note: Only a single table in each account is necessary, but we support the creation of multiple lock tables
+## Note: If using DynamoDB state locking, only a single table in each account is necessary, but we support the creation of multiple lock tables
 resource "aws_dynamodb_table" "locktable" {
   count        = length(var.lock_table_names)
   name         = var.lock_table_names[count.index]

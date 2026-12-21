@@ -4,7 +4,7 @@ A terraform module to configure a [terraform remote state](https://www.terraform
 
 ## Overview
 
-Terraform uses [state](https://www.terraform.io/docs/state/index.html) to keep track of your infrastructure and configuration. When working with Terraform in a team setting, it is recommended to use a [remote state](https://www.terraform.io/docs/state/remote.html). This module creates all of the necessary resources to keep your state files is a centralized remote location using an S3 [backend](https://www.terraform.io/docs/backends/index.html). It will also create DynamoDB table(s) that will track deployment locks thus preventing any accidental overlap.
+Terraform uses [state](https://www.terraform.io/docs/state/index.html) to keep track of your infrastructure and configuration. When working with Terraform in a team setting, it is recommended to use a [remote state](https://www.terraform.io/docs/state/remote.html). This module creates all of the necessary resources to keep your state files is a centralized remote location using an S3 [backend](https://www.terraform.io/docs/backends/index.html). Optionally, it will also create DynamoDB table(s) that will track deployment locks thus preventing any accidental overlap.
 
 ## Usage
 
@@ -41,7 +41,7 @@ terraform-project/
 - A list of AWS accounts where you intend to use terraform to deploy infrastructure.
 
 `lock_table_names`
-- A list of lock-table names to be created, but in most cases a single table is more then adequate.
+- An optional list of lock-table names to be created, but in most cases a single table is more then adequate.
 
 `tags`
 - Optional; A map of tags (key, value) pairs for s3 and dynamodb table.
@@ -57,6 +57,20 @@ module "my-aws-terraform-remote-state" {
   bucket_source_account_id = "000011112222"
   account_ids              = ["000011112222", "333344445555"]
   lock_table_names         = ["my-terraform-remote-state-locktable"]
+
+  tags = {
+    foo = bar
+  }
+}
+```
+
+If using native S3 state locking.
+```terraform
+module "my-aws-terraform-remote-state" {
+  source                   = "USSBA/bootstrapper/aws"
+  bucket_name              = "my-terraform-remote-state-bucket"
+  bucket_source_account_id = "000011112222"
+  account_ids              = ["000011112222", "333344445555"]
 
   tags = {
     foo = bar
